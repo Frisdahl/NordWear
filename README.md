@@ -1,6 +1,36 @@
 # NordWear
 
-This project is a full-stack e-commerce application for the fictional brand NordWear.
+A full-stack webshop for the fictional clothing brand NordWear, built as my bachelor exam project. Customers browse, filter and buy products with Stripe; admins manage products, orders and stock in a dashboard.
+
+## Stack
+
+- **Client:** React, TypeScript, Vite, React Router, Zustand, MUI, Recharts (`apps/client`)
+- **Server:** Node.js, Express, TypeScript, Prisma on MySQL, Redis, Zod validation (`apps/server`)
+- **Payments and services:** Stripe (checkout and webhooks), SendGrid email, Cloudinary images
+- **Security:** JWT in httpOnly cookies, bcrypt, Helmet, rate limiting, HPP
+- **Delivery:** Docker images, GitHub Actions CI (type-check, client and server tests, build) and CD (Prisma migrations), Render blueprint in `render.yaml`
+
+## Architecture
+
+npm workspaces monorepo. The server follows routes → controllers → services, with Prisma as the data layer and Zod schemas validating every request body. The client talks to the API through a typed service layer and keeps cart and auth state in Zustand stores.
+
+## Run locally
+
+```bash
+npm install
+# create apps/server/.env with DATABASE_URL, JWT, Stripe, SendGrid and Cloudinary values
+npx prisma migrate dev
+npm run db:seed
+npm run dev
+```
+
+Or run MySQL, Redis, server and client together with Docker: `docker compose -f docker/docker-compose.yml up`.
+
+| Command | What it does |
+|---|---|
+| `npm run typecheck` | Type-check both apps |
+| `npm test` | Client and server tests |
+| `npm run build` | Build both apps |
 
 ## Showcase
 
